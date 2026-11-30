@@ -29,6 +29,12 @@ check('/signup.html loads', signup.status === 200, `status ${signup.status}`);
 check('/signup.html redirects home', /location\.replace\(['"]\/['"]\)/.test(signup.text) && /http-equiv="refresh" content="0;\s*url=\/"/.test(signup.text));
 
 const html = home.text;
+// Trial week: the hero says it is this week and shows both times.
+const hero = (html.match(/<header class="hero"[\s\S]*?<\/header>/) || [''])[0];
+check('hero says free trial classes this week', /Free trial classes[\s\S]{0,40}this week/i.test(hero));
+check('hero shows Thursday 6 PM', /Thursday[^<]*6 PM/.test(hero));
+check('hero shows Saturday 2 PM', /Saturday[^<]*2 PM/.test(hero));
+
 check('trial link present', html.includes(TRIAL));
 check('January link present', html.includes(JANUARY));
 for (const bad of ['venmo', 'zelle', 'herokuapp', '$140', 'Co-Director', 'Grace Morgan<']) {
