@@ -28,6 +28,8 @@
       trialLink:   "https://stan.store/danielberryman/p/uwscc-free-workshop",
       januaryLink: "https://stan.store/danielberryman/p/1hour-group-class",
       trialDates:  "Thursday, December 3 or Saturday, December 5",
+      trialDay1:   "Thursday, December 3",
+      trialDay2:   "Saturday, December 5",
       trialTimes:  "Dec 3, 6–7 PM · Dec 5, 2–3 PM",
       weeklyDay:   "A weekday afternoon, starting the week of January 4",
       weeklyTimes: "Times coming soon",
@@ -101,6 +103,7 @@
     .hero {
       position: relative; color: #fff; padding: 0;
       min-height: min(88vh, 760px);
+      min-height: min(88svh, 760px); /* svh: the hero does not grow when the phone toolbar hides */
       display: flex; align-items: flex-end;
       background: var(--blue-deep) url("img/hero.jpg") center 25% / cover no-repeat;
     }
@@ -113,8 +116,9 @@
     .hero h1 span { color: var(--yellow); }
     .hero p { font-size: clamp(1.15rem, 2.6vw, 1.4rem); max-width: 34rem; margin-bottom: 1.75rem; font-weight: 600; }
     .hero .text-link { color: #fff; }
-    .hero .when { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.35);
-      padding: 0.3rem 0.9rem; border-radius: 999px; font-weight: 800; font-size: 0.95rem; margin-bottom: 1.25rem; }
+    .hero .when { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .hero .when span { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.35);
+      padding: 0.3rem 0.9rem; border-radius: 999px; font-weight: 800; font-size: 0.95rem; white-space: nowrap; }
 
     /* Fun strip */
     .strip { background: var(--yellow); padding: 1.1rem 0; overflow: hidden; }
@@ -208,6 +212,10 @@
     @media (max-width: 640px) {
       .topbar nav { display: none; }
       .topbar img { width: 60px; height: 60px; }
+      /* Phone: the hero starts a fixed distance under the logo (1rem + 60px logo + 1rem bar, then 1.5rem). */
+      .hero { min-height: 0; }
+      .hero .wrap { padding-top: calc(2rem + 60px + 1.5rem); }
+      .hero .when { flex-direction: column; }
       .story .split { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -232,7 +240,7 @@
 
   <header class="hero" id="top">
     <div class="wrap">
-      <div class="when" data-fill="trialDates">Thursday, December 3 or Saturday, December 5</div>
+      <div class="when"><span data-fill="trialDay1">Thursday, December 3</span><span data-fill="trialDay2">Saturday, December 5</span></div>
       <h1>Come discover <span>your voice!</span></h1>
       <p>We help your child know, love, and share their voice. A singing class for grades K–5 on the Upper West Side.</p>
       <div class="cta">
