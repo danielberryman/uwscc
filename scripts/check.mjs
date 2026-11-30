@@ -3,7 +3,7 @@
 // Exits 1 if any check fails.
 const BASE = process.env.BASE || 'http://127.0.0.1:3001';
 
-const TRIAL = 'https://stan.store/danielberryman/p/uwscc--15-hours-1-workshop-copy';
+const TRIAL = 'https://stan.store/danielberryman/p/uwscc-free-workshop';
 const JANUARY = 'https://stan.store/danielberryman/p/1hour-group-class';
 
 const results = [];
@@ -22,6 +22,11 @@ for (const p of ['/email_list.csv', '/server.js', '/package.json', '/.gitignore'
   const r = await get(p);
   check(`${p} is not served`, r.status === 404, `status ${r.status}`);
 }
+
+// Old flyers point at /signup.html; it must send people to the home page.
+const signup = await get('/signup.html');
+check('/signup.html loads', signup.status === 200, `status ${signup.status}`);
+check('/signup.html redirects home', /location\.replace\(['"]\/['"]\)/.test(signup.text) && /http-equiv="refresh" content="0;\s*url=\/"/.test(signup.text));
 
 const html = home.text;
 check('trial link present', html.includes(TRIAL));
